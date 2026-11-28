@@ -251,8 +251,8 @@ public class APRandomizer : ModBehaviour
         if (SlotData.ContainsKey("apworld_version"))
         {
             APWorldVersion = Version.Parse((string)SlotData["apworld_version"]);
-            // We don't take this from manifest.json because here we don't want the "-rc" suffix for Relase Candidate versions.
-            var mod_version = Version.Parse("1.4.2");
+            var manifest_version_string = APRandomizer.Instance.ModHelper.Manifest.Version;
+            var mod_version = Version.Parse(manifest_version_string);
             if (APWorldVersion != mod_version)
                 ArchConsoleManager.WakeupConsoleMessages.Add($"<color=red>Warning</color>: This AP multiworld was generated with .apworld version <color=red>{APWorldVersion}</color>, " +
                     $"but you're playing version <color=red>{mod_version}</color> of the mod. This may lead to game-breaking bugs.");

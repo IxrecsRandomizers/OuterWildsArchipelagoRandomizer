@@ -131,7 +131,7 @@ In the unlikely event that someone else has to take over OW AP rando releases fo
 - source/git updates:
 	- check/update the "world_version" string in the .apworld's archipelago.json manifest
 	- check/update the mod repo's submodule (`git submodule update --remote`)
-	- check/update the mod repo's manifest.json version AND the `mod_version` variable used in APRandomizer.cs's version mismatch warning
+	- check/update the mod repo's manifest.json version
 	- check that both repos are clean, on the latest commit on their default branches (both local and remote)
 	- open [our Github Releases page](https://github.com/Ixrec/OuterWildsArchipelagoRandomizer/releases) and click on "Draft a new release"
 	- write release notes
