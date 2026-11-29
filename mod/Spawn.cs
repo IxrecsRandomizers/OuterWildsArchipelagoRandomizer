@@ -85,10 +85,19 @@ internal class Spawn
             __instance.RevealFact("TH_VILLAGE_X2");
         }
 
-        if (APRandomizer.SlotEnabledEotEDLC() && !__instance.IsFactRevealed("IP_RING_WORLD_X1"))
+        if (!__instance.IsFactRevealed("IP_RING_WORLD_X1"))
         {
-            APRandomizer.OWMLModConsole.WriteLine($"auto-revealing The Stranger ship log because EotE DLC is enabled");
-            __instance.RevealFact("IP_RING_WORLD_X1");
+            if (APRandomizer.SlotEnabledEotEDLC())
+            {
+                APRandomizer.OWMLModConsole.WriteLine($"auto-revealing The Stranger ship log because EotE DLC is enabled");
+                __instance.RevealFact("IP_RING_WORLD_X1");
+            }
+            // only one story mod requires visiting the Stranger even if DLC is disabled
+            else if ((long)APRandomizer.SlotData[StoryModMetadata.OutsiderMetadata.slotDataOption] > 0)
+            {
+                APRandomizer.OWMLModConsole.WriteLine($"auto-revealing The Stranger ship log because The Outsider is enabled");
+                __instance.RevealFact("IP_RING_WORLD_X1");
+            }
         }
 
         // The Village 1 logsanity check is automatically triggered on startup... unless you aren't in the vanilla system.
