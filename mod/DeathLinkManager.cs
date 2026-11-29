@@ -200,7 +200,11 @@ public class DeathLinkManager
     private static void ActuallyKillThePlayer()
     {
         DeathLinkManager.manualDeathInProgress = true;
-        Locator.GetDeathManager().KillPlayer(DeathType.Default);
+        var dm = Locator.GetDeathManager();
+        if (dm == null)
+            APRandomizer.OWMLModConsole.WriteLine($"death link manager unable to kill player because the DeathManager is null (which usually means the game hasn't started yet)");
+        else
+            dm.KillPlayer(DeathType.Default);
         DeathLinkManager.manualDeathInProgress = false;
     }
 
