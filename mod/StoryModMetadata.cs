@@ -16,7 +16,7 @@ public class StoryModMetadata
         public string trackerLocationInfosFilePrefix; // $"/mod/InGameTracker/LocationInfos/{...}.jsonc" and "{...}_SLF.jsonc"
     };
 
-    private static ModMetadata HN1Metadata = new ModMetadata {
+    public static ModMetadata HN1Metadata = new ModMetadata {
         trackerCategoryName = "Hearth's Neighbor",
         modManagerUniqueName = "GameWyrm.HearthsNeighbor",
         slotDataOption = "enable_hn1_mod",
@@ -24,7 +24,7 @@ public class StoryModMetadata
         trackerCategoryImageFile = "LonelyHermitIcon",
         trackerLocationInfosFilePrefix = "HN1",
     };
-    private static ModMetadata OutsiderMetadata = new ModMetadata
+    public static ModMetadata OutsiderMetadata = new ModMetadata
     {
         trackerCategoryName = "The Outsider",
         modManagerUniqueName = "SBtT.TheOutsider",
@@ -35,7 +35,7 @@ public class StoryModMetadata
         trackerCategoryImageFile = "TheOutsider",
         trackerLocationInfosFilePrefix = "TO",
     };
-    private static ModMetadata ACMetadata = new ModMetadata
+    public static ModMetadata ACMetadata = new ModMetadata
     {
         trackerCategoryName = "Astral Codec",
         modManagerUniqueName = "Walker.AstralCodex",
@@ -45,7 +45,7 @@ public class StoryModMetadata
         trackerCategoryImageFile = "lingering_chime_map",
         trackerLocationInfosFilePrefix = "AC",
     };
-    private static ModMetadata HN2Metadata = new ModMetadata
+    public static ModMetadata HN2Metadata = new ModMetadata
     {
         trackerCategoryName = "Hearth's Neighbor 2: Magistarium",
         modManagerUniqueName = "GameWyrm.HearthsNeighbor2",
@@ -55,7 +55,7 @@ public class StoryModMetadata
         trackerCategoryImageFile = "magistarium",
         trackerLocationInfosFilePrefix = "HN2",
     };
-    private static ModMetadata FQMetadata = new ModMetadata
+    public static ModMetadata FQMetadata = new ModMetadata
     {
         trackerCategoryName = "Fret's Quest",
         modManagerUniqueName = "Samster68.FretsQuest",
@@ -66,7 +66,7 @@ public class StoryModMetadata
         trackerCategoryImageFile = "FretsQuest",
         trackerLocationInfosFilePrefix = "FQ",
     };
-    private static ModMetadata FCMetadata = new ModMetadata {
+    public static ModMetadata FCMetadata = new ModMetadata {
         trackerCategoryName = "Deep Bramble",
         modManagerUniqueName = "cleric.DeepBramble",
         slotDataOption = "enable_fc_mod",
@@ -76,7 +76,7 @@ public class StoryModMetadata
         trackerCategoryImageFile = "ForgottenCastaways",
         trackerLocationInfosFilePrefix = "FC",
     };
-    private static ModMetadata EHMetadata = new ModMetadata
+    public static ModMetadata EHMetadata = new ModMetadata
     {
         trackerCategoryName = "Echo Hike",
         modManagerUniqueName = "Trifid.TrifidJam3",
@@ -86,7 +86,7 @@ public class StoryModMetadata
         trackerCategoryImageFile = "EchoHike",
         trackerLocationInfosFilePrefix = "EH",
     };
-    private static ModMetadata HSMetadata = new ModMetadata
+    public static ModMetadata HSMetadata = new ModMetadata
     {
         trackerCategoryName = "Heliostudy",
         modManagerUniqueName = "2walker2.OWJam5ModProject",
@@ -108,6 +108,7 @@ public class StoryModMetadata
         HSMetadata,
     };
 
+    // items.jsonc says "category": "eh|fc|hn1|hn2|hs"
     public static ModMetadata[] AllWarpDriveMods = {
         HN1Metadata,
         HN2Metadata,

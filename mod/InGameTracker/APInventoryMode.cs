@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 namespace ArchipelagoRandomizer.InGameTracker;
 
+using static ArchipelagoRandomizer.StoryModMetadata;
+
 // Tuples: name, green arrow, green exclamation point, orange asterisk
 using InventoryDisplayItem = Tuple<string, bool, bool, bool>;
 
@@ -250,7 +252,7 @@ public class APInventoryMode : ShipLogMode
                 continue;
             if (item.ID == "StoryModFrequencies")
             {
-                var anyStoryModEnabled = StoryModMetadata.AllStoryMods.Any(sm => APRandomizer.SlotData.ContainsKey(sm.slotDataOption) && (long)APRandomizer.SlotData[sm.slotDataOption] > 0);
+                var anyStoryModEnabled = AllStoryMods.Any(sm => APRandomizer.SlotData.ContainsKey(sm.slotDataOption) && (long)APRandomizer.SlotData[sm.slotDataOption] > 0);
                 if (!anyStoryModEnabled)
                     continue;
             }
@@ -258,8 +260,17 @@ public class APInventoryMode : ShipLogMode
                 continue;
             if (item.ApItem is Item.WarpDrive)
             {
-                var anyWarpDriveModEnabled = StoryModMetadata.AllWarpDriveMods.Any(sm => APRandomizer.SlotData.ContainsKey(sm.slotDataOption) && (long)APRandomizer.SlotData[sm.slotDataOption] > 0);
+                var anyWarpDriveModEnabled = AllWarpDriveMods.Any(sm => APRandomizer.SlotData.ContainsKey(sm.slotDataOption) && (long)APRandomizer.SlotData[sm.slotDataOption] > 0);
                 if (!anyWarpDriveModEnabled)
+                    continue;
+            }
+            if (item.ApItem is Item.LightModulator)
+            {
+                // items.jsonc says "category": "dlc|hn1|hn2|fq".
+                ModMetadata[] AllLightModulatorMods = { HN1Metadata, HN2Metadata, FQMetadata };
+                var anySLMStoryModEnabled = AllWarpDriveMods.Any(sm => APRandomizer.SlotData.ContainsKey(sm.slotDataOption) && (long)APRandomizer.SlotData[sm.slotDataOption] > 0);
+                var anySLMContentEnabled = APRandomizer.SlotEnabledEotEDLC() || anySLMStoryModEnabled;
+                if (!anySLMContentEnabled)
                     continue;
             }
 
