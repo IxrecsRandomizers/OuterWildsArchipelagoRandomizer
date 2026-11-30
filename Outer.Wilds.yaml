@@ -2,7 +2,9 @@
 description: Outer Wilds Example
 game: Outer Wilds
 requires:
-  version: 0.5.0 # Version of Archipelago required for this yaml to work as expected.
+  version: 0.6.7 # Version of Archipelago required for this yaml to work as expected.
+  game:
+    Outer Wilds: 1.4.3 # Version of the world required for this yaml to work as expected.
 
 Outer Wilds:
   # Generic Archipelago options. Most of these are documented at
@@ -73,12 +75,12 @@ Outer Wilds:
     # The number of "friends" you have to meet before reaching the Eye
     # (not counting the five Hearthian travelers who always join you there).
     # Only used with the `song_of_the_universe` goal option.
-    # Each enabled story mod adds a potential "friend," as does the DLC. Solanum is, of course, always enabled.
     # 
+    # Each enabled story mod adds a potential "friend," as does the DLC. Solanum is, of course, always enabled.
     # For example, setting this to `0` is the same as the `song_of_five` goal.
     # Enabling the DLC, no story mods, and setting this to `1` is equivalent to the `song_of_six` goal.
-    # 
     # Enabling the DLC & all 8 story mods allows a maximum of 10 "friends."
+    # Setting this to the string "max" instead of a number will automatically calculate the maximum friend count for all enabled content.
     #
     # You can define additional values between the minimum and maximum values.
     # Minimum value is 0
@@ -88,6 +90,7 @@ Outer Wilds:
     random-low: 0 # random value weighted towards lower values
     random-high: 0 # random value weighted towards higher values
     random-range-0-10: 0 # random value between 0 and 10
+    max: 0 # equivalent to 999
 
   ###############################
   # Spawn & General Progression #
@@ -97,7 +100,7 @@ Outer Wilds:
     # 
     # 'vanilla' is the same as the base game: you wake up in TH Village, talk to Hornfels to get the Launch Codes, then walk by the Nomai statue to start the time loop.
     # All other options (including timber_hearth) will spawn you in your spacesuit, with the time loop already started, and the Launch Codes item placed randomly like any other AP item.
-    # `stranger` of course requires `enable_eotc_dlc` to be true
+    # `stranger` of course requires `enable_eote_dlc` to be true
     # `deep_bramble` requires `enable_fc_mod` to be true
     # 
     # The idea is that non-vanilla spawns will require you to play "shipless" for a while, possibly using Nomai Warp Codes to visit other planets. The ship will still spawn nearby, so you can use the ship log/tracker right away.
@@ -115,12 +118,17 @@ Outer Wilds:
     deep_bramble: 0
 
   early_key_item:
-    # Ensure that one of Translator, Nomai Warp Codes, Launch Codes, or Stranger Light Modulator will be somewhere
-    # in sphere 1 and in your own world, guaranteeing you can find it without waiting on other players.
+    # Ensure that a critical item like Translator, Nomai Warp Codes, or Launch Codes will be somewhere in sphere 1
+    # and in your own world, guaranteeing you can find it without waiting on other players.
     # 
-    # `any` will randomly select one of these items that's relevant to your spawn (especially useful with `spawn: random`).
-    # For base game spawns it will choose Translator, NWC or LC, and for stranger spawns it will choose LC or SLM.
-    # If split_translator is also on, then "Translator" means the one for your spawn planet.
+    # `any` will randomly select one of these items, but only one that's "relevant" given your other options.
+    # Launch Codes and Interstellar Warp Drive are always relevant.
+    # Translator is relevant for every `spawn` except `stranger`. If split_translator is also on,
+    # then "Translator" means whichever translator applies to that spawn.
+    # Nomai Warp Codes are relevant if `spawn` is any vanilla system planet with a warp platform.
+    # Stranger Light Modulator is only relevant if `spawn` is `stranger`.
+    # Signalscope is only relevant if `spawn` is `deep_bramble`.
+    # For `spawn: vanilla`, `any` will do nothing since Launch Codes is locked to Hornfels anyway.
     # 
     # Recommended for games with non-vanilla spawns, especially async games.
     # In addition, without this AP seems to almost always put Launch Codes in sphere 1, so `any` also helps increase variety.
@@ -130,6 +138,8 @@ Outer Wilds:
     nomai_warp_codes: 0
     launch_codes: 0
     stranger_light_modulator: 0
+    signalscope: 0
+    interstellar_warp_drive: 0
 
   randomize_warp_platforms:
     # Randomize which Nomai warp platforms are connected to each other.
